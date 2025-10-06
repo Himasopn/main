@@ -1,251 +1,611 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Smart Waste Separator Bin - Project Proposal</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AI Smart Waste Separator — Project Proposal (Tech Site)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<meta name="description" content="AI Smart Waste Separator - Project Proposal. High-tech interactive one-page site for RSBVP 2025-26.">
 
 <style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        scroll-behavior: smooth;
-        font-family: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
-    }
+/* =========================
+   Reset & Base
+   ========================= */
+:root{
+  --glass: rgba(255,255,255,0.06);
+  --glass-2: rgba(255,255,255,0.09);
+  --accent: #00d4ff;
+  --accent-2: #6f6cff;
+  --muted: rgba(255,255,255,0.7);
+  --card-bg: rgba(255,255,255,0.04);
+  --radius: 14px;
+  --maxw: 1100px;
+}
+*{box-sizing:border-box}
+html,body{height:100%; background:linear-gradient(120deg,#0f1724,#122032); font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto, "Helvetica Neue", Arial; color:#ecf7ff; -webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none}
+.container{width:94%; max-width:var(--maxw); margin:0 auto;}
 
-    body {
-        color: #fff;
-        transition: background 2s ease;
-        overflow-x: hidden;
-        background: linear-gradient(120deg, #2b5876, #4e4376);
-    }
+/* =========================
+   Top Nav
+   ========================= */
+nav.topbar{
+  position:fixed; left:0; right:0; top:12px; z-index:1200;
+  display:flex; align-items:center; justify-content:center;
+  pointer-events:none;
+}
+.topbar .inner{
+  pointer-events:all;
+  width:94%; max-width:var(--maxw);
+  display:flex; align-items:center; justify-content:space-between;
+  background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  padding:10px 18px; border-radius:12px; box-shadow:0 8px 30px rgba(2,6,23,0.6);
+  backdrop-filter: blur(8px);
+  border:1px solid rgba(255,255,255,0.04);
+}
+.brand{display:flex; gap:12px; align-items:center;}
+.logo{
+  width:46px; height:46px; border-radius:12px;
+  background: linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:flex; align-items:center; justify-content:center; font-weight:800; color:#042;
+  box-shadow:0 6px 18px rgba(0,0,0,0.45), inset 0 -6px 18px rgba(255,255,255,0.06);
+}
+.brand h1{font-size:16px; margin:0; line-height:1}
+.brand p{font-size:11px; margin:0; color:var(--muted)}
+.nav-actions{display:flex; gap:8px; align-items:center;}
+.btn {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border-radius: 999px; padding:8px 14px; font-weight:600; color:#fff; border:1px solid rgba(255,255,255,0.06);
+  display:inline-flex; gap:8px; align-items:center; cursor:pointer; transition: all .18s ease;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+.btn:active{ transform: translateY(1px) scale(.997)}
+.btn.primary{ background: linear-gradient(135deg,var(--accent),var(--accent-2)); color:#041124; box-shadow: 0 12px 30px rgba(111,108,255,0.12); border: none;}
+.small { font-size:13px; padding:7px 10px; border-radius:10px; }
 
-    header {
-        text-align: center;
-        padding: 2rem;
-        font-size: 2rem;
-        font-weight: 700;
-        letter-spacing: 1px;
-        backdrop-filter: blur(10px);
-        background: rgba(255,255,255,0.1);
-        border-bottom: 1px solid rgba(255,255,255,0.2);
-    }
+/* =========================
+   Hero
+   ========================= */
+.hero {
+  padding-top:120px;
+  padding-bottom:40px;
+}
+.hero-grid{
+  display:grid; grid-template-columns: 1.05fr .95fr; gap:28px; align-items:stretch;
+}
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border-radius:var(--radius); padding:22px; border:1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 14px 40px rgba(2,6,23,0.55);
+}
+.hero-title{ font-size:28px; font-weight:800; color:#fff; margin-bottom:8px; letter-spacing:.2px; }
+.lead{ color: #dceefe; margin-bottom:14px; font-size:15px }
 
-    section {
-        width: 90%;
-        max-width: 900px;
-        margin: 2rem auto;
-        padding: 2rem;
-        border-radius: 20px;
-        background: rgba(255,255,255,0.1);
-        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        backdrop-filter: blur(12px);
-        transition: 0.4s;
-    }
+/* callouts */
+.callouts{ display:flex; gap:12px; margin-top:12px; flex-wrap:wrap; }
+.callout {
+  background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  padding:10px 12px; border-radius:12px; font-weight:600; font-size:13px;
+  border:1px solid rgba(255,255,255,0.02);
+}
 
-    section:hover {
-        transform: scale(1.01);
-    }
+/* quick stats */
+.stats{ display:flex; gap:12px; margin-top:18px; }
+.stat{ padding:12px; border-radius:12px; background: rgba(255,255,255,0.02); min-width:110px; text-align:center; }
+.stat .n{ font-weight:800; font-size:18px; color:#fff; }
+.stat .t{ font-size:12px; color:var(--muted) }
 
-    h2 {
-        font-size: 1.4rem;
-        color: #ffebee;
-        border-left: 4px solid #00bcd4;
-        padding-left: 10px;
-        margin-bottom: 10px;
-    }
+/* =========================
+   3D Mock Bin (CSS 3D)
+   ========================= */
+.scene {
+  perspective:1200px; height:380px; display:flex; align-items:center; justify-content:center;
+}
+.bin-wrap{ transform-style:preserve-3d; transition:transform .9s cubic-bezier(.2,.9,.3,1); width:320px; height:260px; position:relative; margin:8px auto;}
+.bin-wrap:hover{ transform: rotateX(10deg) rotateY(-8deg) translateY(-8px) scale(1.02); }
+.bin-body{
+  position:absolute; inset:0;
+  background: linear-gradient(180deg,#112433,#12283a);
+  border-radius:14px; box-shadow: 0 20px 40px rgba(2,8,20,0.6); padding:18px;
+  display:flex; gap:12px; align-items:flex-end; justify-content:center;
+}
+/* compartments */
+.comp{
+  width:86px; height:160px; border-radius:10px; margin:0 6px; position:relative; overflow:hidden;
+  display:flex; align-items:flex-end; justify-content:center; transition:all .4s;
+  border:1px solid rgba(255,255,255,0.03);
+}
+.comp .label{ position:absolute; top:8px; left:10px; font-weight:700; font-size:12px; color:#fff; opacity:.95 }
+.comp.wet{ background: linear-gradient(180deg,#ffdab0,#ffb77a); box-shadow: inset 0 -30px 40px rgba(0,0,0,0.08)}
+.comp.dry{ background: linear-gradient(180deg,#dff2c7,#bfe9a8) }
+.comp.rec{ background: linear-gradient(180deg,#dce9ff,#b8d6ff) }
+/* slot & sensor */
+.slot{ position:absolute; top:20px; left:50%; transform:translateX(-50%); width:160px; height:28px; border-radius:12px; background:linear-gradient(180deg,#0b2030,#08202a); box-shadow: inset 0 -6px 10px rgba(255,255,255,0.02); display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.04) }
+.sensor{ width:18px; height:18px; border-radius:6px; background:#111; box-shadow: inset 0 -3px 6px rgba(255,255,255,0.02); margin-left:8px; border:2px solid #333; }
 
-    p, li {
-        font-size: 1rem;
-        line-height: 1.6;
-        margin-bottom: 10px;
-        color: #f1f1f1;
-    }
+/* conveyor mock */
+.tray{ position:absolute; bottom:10px; left:50%; transform:translateX(-50%); width:220px; height:36px; background:linear-gradient(180deg,#0b1b24,#07121a); border-radius:10px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.03) }
+.tray .plat{ width:48px; height:20px; background:#3b3b3b; border-radius:6px; animation:platform 2.8s infinite linear; }
+@keyframes platform{ 0%{transform:translateX(-74px)} 50%{transform:translateX(74px)} 100%{transform:translateX(-74px)} }
 
-    ul {
-        margin-left: 20px;
-    }
+/* ios-like toggle */
+.toggle { display:inline-flex; align-items:center; gap:10px; }
+.switch {
+  width:48px; height:28px; background:rgba(255,255,255,0.08); border-radius:18px; position:relative; padding:4px; cursor:pointer; border:1px solid rgba(255,255,255,0.04);
+}
+.knob { width:20px; height:20px; background:#fff; border-radius:50%; transform:translateX(0); transition: transform .22s cubic-bezier(.2,.9,.2,1); box-shadow: 0 6px 14px rgba(2,6,23,0.6); }
 
-    .btn-container {
-        text-align: center;
-        margin: 1rem 0;
-    }
+/* =========================
+   Sections & Cards
+   ========================= */
+.section-gap{ margin-top:26px; }
+.grid-3{ display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; }
+.feature-card{ padding:16px; border-radius:12px; background:var(--card-bg); border:1px solid rgba(255,255,255,0.02); transition:all .25s; }
+.feature-card:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(9,12,20,0.6); }
 
-    button {
-        background: rgba(255,255,255,0.2);
-        border: none;
-        border-radius: 30px;
-        padding: 12px 25px;
-        font-size: 1rem;
-        margin: 5px;
-        color: #fff;
-        cursor: pointer;
-        transition: 0.3s;
-        backdrop-filter: blur(6px);
-    }
+/* labels */
+.kv{ font-size:12px; color:var(--muted); }
 
-    button:hover {
-        background: rgba(255,255,255,0.35);
-        transform: scale(1.05);
-    }
+/* FAQ */
+.faq { margin-top:12px; }
+.faq-item{ background: rgba(255,255,255,0.02); border-radius:12px; padding:12px; margin-bottom:10px; border:1px solid rgba(255,255,255,0.03); }
+.faq-q{ display:flex; justify-content:space-between; gap:8px; align-items:center; cursor:pointer; }
+.faq-a{ margin-top:8px; font-size:14px; color:#dbeefe; display:none; }
 
-    footer {
-        text-align: center;
-        padding: 2rem;
-        font-size: 0.9rem;
-        color: #ddd;
-        opacity: 0.8;
-    }
+/* parts table */
+.parts{ width:100%; border-collapse:collapse; margin-top:8px; font-size:14px; }
+.parts th, .parts td{ padding:8px 10px; border-bottom:1px dashed rgba(255,255,255,0.03) }
+.parts th{ text-align:left; color:var(--muted); font-weight:600 }
 
-    /* Background Animations */
-    @keyframes gradientMove {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
-    }
+/* footer */
+footer.sitefoot{ margin-top:30px; padding:28px; text-align:center; color: #cfeeff; opacity:.9; }
 
-    .bg1 { background: linear-gradient(-45deg, #2b5876, #4e4376, #182848, #4b6cb7); background-size: 400% 400%; animation: gradientMove 12s ease infinite; }
-    .bg2 { background: linear-gradient(-45deg, #ff6a00, #ee0979, #2193b0, #6dd5ed); background-size: 400% 400%; animation: gradientMove 15s ease infinite; }
-    .bg3 { background: linear-gradient(-45deg, #ff9966, #ff5e62, #fbc2eb, #a6c1ee); background-size: 400% 400%; animation: gradientMove 16s ease infinite; }
-    .bg4 { background: linear-gradient(-45deg, #11998e, #38ef7d, #56ccf2, #2f80ed); background-size: 400% 400%; animation: gradientMove 18s ease infinite; }
-    .bg5 { background: linear-gradient(-45deg, #f79d00, #64f38c, #ffb75e, #ed8f03); background-size: 400% 400%; animation: gradientMove 14s ease infinite; }
-    .bg6 { background: linear-gradient(-45deg, #667eea, #764ba2, #ff758c, #ff7eb3); background-size: 400% 400%; animation: gradientMove 17s ease infinite; }
-    .bg7 { background: linear-gradient(-45deg, #1e3c72, #2a5298, #f953c6, #b91d73); background-size: 400% 400%; animation: gradientMove 16s ease infinite; }
-    .bg8 { background: linear-gradient(-45deg, #00c6ff, #0072ff, #6a11cb, #2575fc); background-size: 400% 400%; animation: gradientMove 18s ease infinite; }
-    .bg9 { background: linear-gradient(-45deg, #ff512f, #dd2476, #da4453, #89216b); background-size: 400% 400%; animation: gradientMove 20s ease infinite; }
-    .bg10 { background: linear-gradient(-45deg, #8E2DE2, #4A00E0, #3a1c71, #d76d77); background-size: 400% 400%; animation: gradientMove 22s ease infinite; }
+/* Background gallery controls */
+.bg-grid{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.bg-thumb{ width:62px; height:42px; border-radius:8px; border:2px solid rgba(255,255,255,0.04); cursor:pointer; overflow:hidden; box-shadow: 0 8px 18px rgba(2,6,23,0.5); }
+.bg-thumb span{ display:block; width:100%; height:100%; }
 
+/* responsive */
+@media (max-width:980px){
+  .hero-grid{ grid-template-columns: 1fr; }
+  .grid-3{ grid-template-columns: 1fr; }
+}
 </style>
 </head>
+<body class="bg-a">
 
-<body class="bg1">
+<!-- Top nav -->
+<nav class="topbar" aria-label="top navigation">
+  <div class="inner container">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div>
+        <h1 style="font-size:15px">AI Smart Waste Separator</h1>
+        <p style="margin-top:4px; font-size:11px; color:var(--muted)">Project Proposal • RSBVP 2025-26</p>
+      </div>
+    </div>
 
-<header>
-    AI Smart Waste Separator Bin<br>
-    <small>Project Proposal (RSBVP 2025–26)</small>
+    <div class="nav-actions">
+      <button class="btn small" onclick="scrollToSection('proposal')">View Proposal</button>
+      <button class="btn small" onclick="scrollToSection('model')">3D Model</button>
+      <button class="btn primary" onclick="downloadPDF()">Download PDF</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero container">
+  <div class="hero-grid">
+    <div class="card">
+      <div class="hero-title">AI Smart Waste Separator Bin</div>
+      <div class="lead">A simple, low-cost smart dustbin that uses AI to sort wet, dry and recyclable waste automatically. Designed for schools & communities.</div>
+
+      <div class="callouts">
+        <div class="callout">Sub-theme: Waste Management</div>
+        <div class="callout">Ideal for: Schools, Parks</div>
+        <div class="callout">Tech: AI + Arduino</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="n">3</div><div class="t">Bins</div></div>
+        <div class="stat"><div class="n">~10</div><div class="t">Components</div></div>
+        <div class="stat"><div class="n">Easy</div><div class="t">Build Level</div></div>
+      </div>
+
+      <div style="margin-top:18px; display:flex; gap:10px; align-items:center;">
+        <div class="toggle">
+          <div style="font-size:13px; color:var(--muted)">Auto Background</div>
+          <div class="switch" id="autoplaySwitch" onclick="toggleAutoBg()"><div class="knob" id="autoknob"></div></div>
+        </div>
+        <div style="flex:1"></div>
+        <button class="btn" onclick="scrollToSection('backgrounds')">Change Backgrounds</button>
+      </div>
+
+    </div>
+
+    <div class="card">
+      <div class="scene">
+        <div class="bin-wrap" id="bin3d">
+          <div class="slot">Waste Input <div class="sensor"></div></div>
+          <div class="bin-body">
+            <div class="comp wet"><div class="label">Wet</div></div>
+            <div class="comp dry"><div class="label">Dry</div></div>
+            <div class="comp rec"><div class="label">Recyclable</div></div>
+            <div style="position:absolute; top:100px; left:50%; transform:translateX(-50%); width:100%; text-align:center; color:var(--muted); font-size:12px;">Hover to tilt • Click parts to highlight</div>
+          </div>
+          <div class="tray"><div class="plat"></div></div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:14px; align-items:center; justify-content:center;">
+        <button class="btn small" onclick="animateGate()">Test Gate</button>
+        <button class="btn small" onclick="simulateDetect('wet')">Simulate Wet</button>
+        <button class="btn small" onclick="simulateDetect('dry')">Simulate Dry</button>
+        <button class="btn small" onclick="simulateDetect('rec')">Simulate Rec</button>
+      </div>
+
+    </div>
+  </div>
 </header>
 
-<div class="btn-container">
-    <button onclick="changeBg()">Change Background</button>
-</div>
+<!-- CONTENT -->
+<main class="container">
 
-<main>
+  <!-- Proposal Section -->
+  <section id="proposal" class="card section-gap">
+    <h2>Project Proposal (Simple)</h2>
+    <p style="color:var(--muted)">Filled proposal ready for RSBVP submission. Copy-paste or print directly.</p>
 
-<section>
-    <h2>1. Title of the Project</h2>
-    <p>AI Smart Waste Separator Bin</p>
-</section>
+    <div style="margin-top:12px;">
+      <h3 style="margin:8px 0 6px 0">1. Title</h3>
+      <p>AI Smart Waste Separator Bin</p>
 
-<section>
-    <h2>2. Name of Students</h2>
-    <p>Leader: _________________________<br>
-       Members: _________________________<br>
-       Class: _________ | School: _________ | District: _________</p>
-</section>
+      <h3 style="margin:8px 0 6px 0">2. Students</h3>
+      <p>Leader: ___________________ &nbsp; Members: ___________________</p>
 
-<section>
-    <h2>3. Theme / Sub-theme</h2>
-    <p><b>Theme:</b> Science and Technology for Sustainable Development<br>
-       <b>Sub-theme:</b> Waste Management and Pollution Control</p>
-</section>
+      <h3 style="margin:8px 0 6px 0">3. Theme / Sub-theme</h3>
+      <p><b>Theme:</b> Science & Technology for Sustainable Development<br><b>Sub-theme:</b> Waste Management and Pollution Control</p>
 
-<section>
-    <h2>4. Introduction / Background</h2>
-    <p>People often mix all types of waste together — wet, dry, and plastic. This causes pollution and makes recycling hard. We decided to make a smart dustbin that can automatically separate waste using Artificial Intelligence (AI).</p>
-</section>
+      <h3 style="margin:8px 0 6px 0">4. Introduction / Background</h3>
+      <p>People mix wet, dry and plastic waste, making recycling hard and creating pollution. Manual separation is slow and unhygienic. Our project provides an automatic way to separate waste using AI.</p>
 
-<section>
-    <h2>5. Objectives of the Project</h2>
-    <ul>
-        <li>To make a dustbin that separates waste automatically.</li>
-        <li>To use AI for solving daily life problems.</li>
-        <li>To save time and reduce human effort.</li>
-        <li>To promote cleanliness and recycling.</li>
-    </ul>
-</section>
+      <h3 style="margin:8px 0 6px 0">5. Objectives</h3>
+      <ul>
+        <li>Build a bin that separates waste automatically.</li>
+        <li>Use AI for a real life problem.</li>
+        <li>Save time, reduce manual work, and improve recycling.</li>
+      </ul>
 
-<section>
-    <h2>6. Hypothesis / Idea</h2>
-    <p>If AI can identify waste, it can separate it into wet, dry, and plastic bins automatically.</p>
-</section>
+      <h3 style="margin:8px 0 6px 0">6. Hypothesis</h3>
+      <p>If AI can identify waste, it can guide motors to sort waste into correct bins automatically.</p>
 
-<section>
-    <h2>7. Working Principle / Scientific Explanation</h2>
-    <p>The camera takes a photo of the waste. The AI model checks the image and decides the type. Arduino then opens the correct bin using motors. This way, waste goes into the right section automatically.</p>
-</section>
+      <h3 style="margin:8px 0 6px 0">7. Working Principle</h3>
+      <p>Camera captures item → AI model predicts class (wet/dry/recyclable) → Arduino activates corresponding servo → gate directs waste to correct compartment.</p>
+    </div>
 
-<section>
-    <h2>8. Materials Required</h2>
-    <ul>
-        <li>Arduino board / Raspberry Pi</li>
-        <li>Camera / Webcam</li>
-        <li>Ultrasonic sensor</li>
-        <li>3 Servo motors</li>
-        <li>3 small bins or boxes</li>
-        <li>LEDs, wires, cardboard, glue</li>
-        <li>Power source (battery or power bank)</li>
-        <li>Laptop for AI training (Teachable Machine)</li>
-    </ul>
-</section>
+    <div style="margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+      <div>
+        <h3>8. Materials</h3>
+        <table class="parts">
+          <tr><th>Component</th><th>Use</th></tr>
+          <tr><td>Arduino / Raspberry Pi</td><td>Control & logic</td></tr>
+          <tr><td>Camera</td><td>Image capture</td></tr>
+          <tr><td>Ultrasonic sensor</td><td>Detect object</td></tr>
+          <tr><td>3 Servo motors</td><td>Open gates</td></tr>
+          <tr><td>3 Bins / boxes</td><td>Collect waste</td></tr>
+        </table>
+      </div>
 
-<section>
-    <h2>9. Method / Procedure</h2>
-    <ol>
-        <li>Collect photos of wet, dry, and plastic waste.</li>
-        <li>Train AI using Google Teachable Machine.</li>
-        <li>Connect Arduino with camera, motors, and sensors.</li>
-        <li>Program it to move the correct bin.</li>
-        <li>Test with different wastes.</li>
-    </ol>
-</section>
+      <div>
+        <h3>9. Procedure</h3>
+        <ol>
+          <li>Collect images of different waste types.</li>
+          <li>Train AI using Google Teachable Machine.</li>
+          <li>Wire sensors, camera and servos to controller.</li>
+          <li>Program rules: send servo signals based on AI output.</li>
+          <li>Test with sample items and adjust the model.</li>
+        </ol>
+      </div>
+    </div>
 
-<section>
-    <h2>10. Innovation / Originality</h2>
-    <p>It combines AI with automation in a simple, low-cost way. It doesn’t just open a lid — it actually separates the waste type.</p>
-</section>
+    <div style="margin-top:12px;">
+      <h3>10. Innovation</h3>
+      <p>Combines AI image classification with low-cost mechanical sorting to give a school-level working model that actually segregates waste.</p>
 
-<section>
-    <h2>11. Practical Utility / Application</h2>
-    <p>Useful in homes, schools, and public places. Helps in recycling and keeping surroundings clean.</p>
-</section>
+      <h3>11. Practical Utility</h3>
+      <p>Can be used in schools, offices and public places to reduce manual sorting and improve recycling streams.</p>
 
-<section>
-    <h2>12. Expected Outcome / Results</h2>
-    <p>The bin will detect the waste and drop it in the right section automatically.</p>
-</section>
+      <h3>12. Expected Results</h3>
+      <p>System will identify waste type and direct it to the correct bin with indication LEDs and less human effort.</p>
 
-<section>
-    <h2>13. Conclusion</h2>
-    <p>This project helps keep our environment clean and shows how AI can solve real problems easily.</p>
-</section>
+      <h3>13. Conclusion & 14. Future Scope</h3>
+      <p>Useful, scalable, and can be improved with IoT, solar power, and larger scale deployment in communities.</p>
 
-<section>
-    <h2>14. Future Scope / Improvement</h2>
-    <p>Solar-powered model, IoT bin monitoring, or a bigger version for public use.</p>
-</section>
+      <h3>15. References</h3>
+      <p>Google Teachable Machine, Arduino docs, teacher guidance, online tutorials.</p>
+    </div>
+  </section>
 
-<section>
-    <h2>15. References</h2>
-    <ul>
-        <li>Google Teachable Machine</li>
-        <li>Arduino.cc</li>
-        <li>Online tutorials and teacher guidance</li>
-    </ul>
-</section>
+  <!-- Backgrounds gallery -->
+  <section id="backgrounds" class="card section-gap">
+    <h2>Backgrounds & Themes</h2>
+    <p class="kv">Click a background to apply. We provide 12 animated backgrounds with smooth gradients & subtle motion.</p>
+
+    <div class="bg-grid" id="bgGrid">
+      <!-- Thumbnails injected by JS -->
+    </div>
+
+    <div style="margin-top:14px; display:flex; gap:10px; align-items:center;">
+      <button class="btn" onclick="applyBg('bg1')">Apply Default</button>
+      <button class="btn" onclick="applyBg('bg2')">Warm</button>
+      <button class="btn" onclick="applyBg('bg3')">Sunrise</button>
+      <button class="btn" onclick="applyBg('bg4')">Cool</button>
+      <div style="flex:1"></div>
+      <div style="font-size:13px; color:var(--muted)">Auto change: <span id="autostate">OFF</span></div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="card section-gap">
+    <h2>Features</h2>
+    <div class="grid-3" style="margin-top:12px;">
+      <div class="feature-card">
+        <h4>AI Classification</h4>
+        <p>Image-based sorting of waste categories using a small trained model.</p>
+      </div>
+      <div class="feature-card">
+        <h4>Mechanical Sorting</h4>
+        <p>Servo gates direct waste into separate bins—no manual touch required.</p>
+      </div>
+      <div class="feature-card">
+        <h4>Low-cost Design</h4>
+        <p>Uses common parts so schools can build it affordably.</p>
+      </div>
+
+      <div class="feature-card">
+        <h4>Interactive 3D Mock</h4>
+        <p>CSS-based 3D mockup to show structure and function on the web page.</p>
+      </div>
+      <div class="feature-card">
+        <h4>Animated UI</h4>
+        <p>Smooth iOS-like buttons, soft blur cards and animated backgrounds.</p>
+      </div>
+      <div class="feature-card">
+        <h4>Extendable</h4>
+        <p>Can be upgraded with IoT, solar power, and bin-level sensors.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="card section-gap">
+    <h2>FAQ</h2>
+    <div class="faq">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><div>How accurate is the AI?</div><div style="color:var(--muted)">Tap</div></div>
+        <div class="faq-a">Accuracy depends on training data. With 200+ labeled images per class accuracy becomes good for demo. Use more images to improve.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><div>Do we need Raspberry Pi?</div><div style="color:var(--muted)">Tap</div></div>
+        <div class="faq-a">You can use Arduino + TensorFlow Lite on MCU for small models or Raspberry Pi for full image processing. Both work.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><div>Is it safe for wet waste?</div><div style="color:var(--muted)">Tap</div></div>
+        <div class="faq-a">Yes—design the wet compartment with drainage or a compost insert for hygiene. Use washable surfaces.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parts & Download -->
+  <section class="card section-gap" id="model">
+    <h2>Parts List & Demo Controls</h2>
+    <p class="kv">Parts list for physical prototype and the interactive demo controls below.</p>
+
+    <table class="parts" style="margin-top:8px">
+      <tr><th>Item</th><th>Quantity</th></tr>
+      <tr><td>Arduino Uno / Raspberry Pi</td><td>1</td></tr>
+      <tr><td>Camera Module / Webcam</td><td>1</td></tr>
+      <tr><td>Ultrasonic Sensor</td><td>1</td></tr>
+      <tr><td>Servo Motor</td><td>3</td></tr>
+      <tr><td>3 Bins (plastic/cardboard)</td><td>3</td></tr>
+      <tr><td>Wires, breadboard, power bank</td><td>as needed</td></tr>
+    </table>
+
+    <div style="margin-top:12px; display:flex; gap:10px;">
+      <button class="btn" onclick="simulateDetect('wet')">Simulate Wet</button>
+      <button class="btn" onclick="simulateDetect('dry')">Simulate Dry</button>
+      <button class="btn" onclick="simulateDetect('rec')">Simulate Recyclable</button>
+      <button class="btn primary" onclick="animateGate()">Toggle Gate</button>
+    </div>
+
+    <div style="margin-top:14px;">
+      <h3>How demo works</h3>
+      <p class="kv">Click simulate to animate gate and highlight the target bin. This visual helps judges understand real mechanism.</p>
+    </div>
+  </section>
+
+  <footer class="sitefoot card section-gap">
+    <div style="font-weight:700; font-size:15px">AI Smart Waste Separator</div>
+    <div style="margin-top:8px; color:var(--muted)">Prepared for Rajya Stariya Bal Vaigyanik Pradarshini (RSBVP) 2025-26</div>
+    <div style="margin-top:10px; color:var(--muted)">© 2025 • Save & Deploy on GitHub Pages</div>
+  </footer>
 
 </main>
 
-<footer>© 2025 AI Smart Waste Separator Project | Designed for RSBVP 2025–26</footer>
-
+<!-- Light JS -->
 <script>
-    let currentBg = 1;
-    function changeBg() {
-        currentBg++;
-        if (currentBg > 10) currentBg = 1;
-        document.body.className = "bg" + currentBg;
-    }
-</script>
+/* =========================
+   Utilities & Smooth scroll
+   ========================= */
+function scrollToSection(id){
+  const el = document.getElementById(id);
+  if(!el) return window.scrollTo({top:0, behavior:'smooth'});
+  const top = el.getBoundingClientRect().top + window.scrollY - 72;
+  window.scrollTo({top, behavior:'smooth'});
+}
 
+/* =========================
+   Fake PDF download (client-side)
+   ========================= */
+function downloadPDF(){
+  // simple printable window
+  const printContent = document.getElementById('proposal').innerHTML;
+  const win = window.open('', '_blank', 'width=900,height=700');
+  win.document.write('<html><head><title>AI Smart Waste Separator - Proposal</title>');
+  win.document.write('<style>body{font-family:Inter,Arial;padding:20px;color:#111} h2{color:#111}</style>');
+  win.document.write('</head><body>');
+  win.document.write(printContent);
+  win.document.write('</body></html>');
+  win.document.close();
+  win.focus();
+}
+
+/* =========================
+   Bin demo interactions
+   ========================= */
+const binWrap = document.getElementById('bin3d');
+let gateOpen = false;
+function animateGate(){
+  gateOpen = !gateOpen;
+  if(gateOpen){
+    binWrap.style.transform = 'rotateX(8deg) rotateY(-10deg) translateY(-12px) scale(1.025)';
+    flashBin('green');
+  } else {
+    binWrap.style.transform = '';
+    flashBin();
+  }
+}
+function simulateDetect(type){
+  const comps = document.querySelectorAll('.comp');
+  comps.forEach(c=> c.style.boxShadow = 'none');
+  if(type === 'wet'){
+    document.querySelector('.comp.wet').style.boxShadow = '0 16px 40px rgba(255,140,66,0.22)';
+    flashLED('wet');
+  } else if(type === 'dry'){
+    document.querySelector('.comp.dry').style.boxShadow = '0 16px 40px rgba(118,210,117,0.22)';
+    flashLED('dry');
+  } else {
+    document.querySelector('.comp.rec').style.boxShadow = '0 16px 40px rgba(123,162,255,0.22)';
+    flashLED('rec');
+  }
+  // small emphasis animation
+  binWrap.animate([{transform:'scale(1)'},{transform:'scale(1.02)'},{transform:'scale(1)'}], {duration:420});
+}
+function flashBin(color){
+  // visual cue
+  binWrap.animate([{boxShadow:'0 0 0px rgba(0,0,0,0)'},{boxShadow:'0 0 40px rgba(0,0,0,0.45)'}], {duration:420});
+}
+function flashLED(kind){
+  // quick pulse color on header
+  const hdr = document.querySelector('header');
+  let col = '#00d4ff';
+  if(kind === 'wet') col = '#ff8c42';
+  if(kind === 'dry') col = '#76d275';
+  if(kind === 'rec') col = '#7da2ff';
+  hdr.animate([{boxShadow:`0 0 0 ${col}`},{boxShadow:'0 0 0 rgba(0,0,0,0)'}], {duration:600});
+}
+
+/* =========================
+   FAQ toggle
+   ========================= */
+function toggleFaq(el){
+  const a = el.nextElementSibling;
+  if(!a) return;
+  if(a.style.display === 'block'){ a.style.display='none'; } else { a.style.display='block'; }
+}
+
+/* =========================
+   Background system (12 backgrounds)
+   ========================= */
+const backgrounds = [
+  { id:'bg1', css:'linear-gradient(-45deg,#2b5876,#4e4376,#182848,#4b6cb7)', speed:12 },
+  { id:'bg2', css:'linear-gradient(-45deg,#ff6a00,#ee0979,#2193b0,#6dd5ed)', speed:15 },
+  { id:'bg3', css:'linear-gradient(-45deg,#ff9966,#ff5e62,#fbc2eb,#a6c1ee)', speed:16 },
+  { id:'bg4', css:'linear-gradient(-45deg,#11998e,#38ef7d,#56ccf2,#2f80ed)', speed:18 },
+  { id:'bg5', css:'linear-gradient(-45deg,#f79d00,#64f38c,#ffb75e,#ed8f03)', speed:14 },
+  { id:'bg6', css:'linear-gradient(-45deg,#667eea,#764ba2,#ff758c,#ff7eb3)', speed:17 },
+  { id:'bg7', css:'linear-gradient(-45deg,#1e3c72,#2a5298,#f953c6,#b91d73)', speed:16 },
+  { id:'bg8', css:'linear-gradient(-45deg,#00c6ff,#0072ff,#6a11cb,#2575fc)', speed:18 },
+  { id:'bg9', css:'linear-gradient(-45deg,#ff512f,#dd2476,#da4453,#89216b)', speed:20 },
+  { id:'bg10', css:'linear-gradient(-45deg,#8E2DE2,#4A00E0,#3a1c71,#d76d77)', speed:22 },
+  { id:'bg11', css:'linear-gradient(-45deg,#11998e,#38ef7d,#11998e,#38ef7d)', speed:24 },
+  { id:'bg12', css:'linear-gradient(-45deg,#0f2027,#203a43,#2c5364)', speed:26 },
+];
+
+const bgGrid = document.getElementById('bgGrid');
+backgrounds.forEach((b,i)=>{
+  const div = document.createElement('div');
+  div.className = 'bg-thumb';
+  div.title = 'Background ' + (i+1);
+  div.onclick = ()=> applyBg(b.id);
+  const span = document.createElement('span');
+  span.style.background = b.css;
+  span.style.backgroundSize = '400% 400%';
+  span.style.animation = `bgMove${i} ${b.speed}s ease infinite`;
+  div.appendChild(span);
+  bgGrid.appendChild(div);
+  // create keyframes dynamically
+  const style = document.createElement('style');
+  style.innerHTML = `
+    @keyframes bgMove${i}{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }`;
+  document.head.appendChild(style);
+});
+
+function applyBg(id){
+  // map id to backgrounds array
+  const map = {
+    'bg1':0,'bg2':1,'bg3':2,'bg4':3,'bg5':4,'bg6':5,'bg7':6,'bg8':7,'bg9':8,'bg10':9,'bg11':10,'bg12':11
+  };
+  const idx = map[id] ?? 0;
+  const b = backgrounds[idx];
+  document.body.style.transition = 'background 1.2s ease';
+  document.body.style.background = `${b.css}`;
+}
+
+/* Auto background change */
+let autoBg = false;
+let autoInterval = null;
+function toggleAutoBg(){
+  autoBg = !autoBg;
+  document.getElementById('autostate').innerText = autoBg ? 'ON' : 'OFF';
+  const knob = document.getElementById('autoknob');
+  if(autoBg){
+    knob.style.transform = 'translateX(22px)';
+    startAutoBg();
+  } else {
+    knob.style.transform = 'translateX(0px)';
+    stopAutoBg();
+  }
+}
+function startAutoBg(){
+  let i = 0;
+  autoInterval = setInterval(()=>{
+    applyBg('bg' + ((i % backgrounds.length) + 1));
+    i++;
+  }, 4200);
+}
+function stopAutoBg(){ clearInterval(autoInterval); }
+
+/* small UX: add click-to-highlight parts (bin comps) */
+document.querySelectorAll('.comp').forEach(c=>{
+  c.addEventListener('click', ()=> {
+    const name = c.classList.contains('wet') ? 'Wet (Organic)' : c.classList.contains('dry') ? 'Dry (Paper)' : 'Recyclable';
+    alert('Part: ' + name + '\nUse: Collects ' + name + ' waste.');
+  });
+});
+
+/* init default bg */
+applyBg('bg1');
+
+/* small animation for hero title */
+const h = document.querySelector('.hero-title');
+h.animate([{opacity:0, transform:'translateY(6px)'},{opacity:1, transform:'translateY(0)'}], {duration:800, easing:'ease-out'});
+
+</script>
 </body>
 </html>
