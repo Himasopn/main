@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Smart Waste Separator Bin - Project Proposal</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+        font-family: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+        color: #fff;
+        transition: background 2s ease;
+        overflow-x: hidden;
+        background: linear-gradient(120deg, #2b5876, #4e4376);
+    }
+
+    header {
+        text-align: center;
+        padding: 2rem;
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        backdrop-filter: blur(10px);
+        background: rgba(255,255,255,0.1);
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    section {
+        width: 90%;
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 2rem;
+        border-radius: 20px;
+        background: rgba(255,255,255,0.1);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        backdrop-filter: blur(12px);
+        transition: 0.4s;
+    }
+
+    section:hover {
+        transform: scale(1.01);
+    }
+
+    h2 {
+        font-size: 1.4rem;
+        color: #ffebee;
+        border-left: 4px solid #00bcd4;
+        padding-left: 10px;
+        margin-bottom: 10px;
+    }
+
+    p, li {
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 10px;
+        color: #f1f1f1;
+    }
+
+    ul {
+        margin-left: 20px;
+    }
+
+    .btn-container {
+        text-align: center;
+        margin: 1rem 0;
+    }
+
+    button {
+        background: rgba(255,255,255,0.2);
+        border: none;
+        border-radius: 30px;
+        padding: 12px 25px;
+        font-size: 1rem;
+        margin: 5px;
+        color: #fff;
+        cursor: pointer;
+        transition: 0.3s;
+        backdrop-filter: blur(6px);
+    }
+
+    button:hover {
+        background: rgba(255,255,255,0.35);
+        transform: scale(1.05);
+    }
+
+    footer {
+        text-align: center;
+        padding: 2rem;
+        font-size: 0.9rem;
+        color: #ddd;
+        opacity: 0.8;
+    }
+
+    /* Background Animations */
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .bg1 { background: linear-gradient(-45deg, #2b5876, #4e4376, #182848, #4b6cb7); background-size: 400% 400%; animation: gradientMove 12s ease infinite; }
+    .bg2 { background: linear-gradient(-45deg, #ff6a00, #ee0979, #2193b0, #6dd5ed); background-size: 400% 400%; animation: gradientMove 15s ease infinite; }
+    .bg3 { background: linear-gradient(-45deg, #ff9966, #ff5e62, #fbc2eb, #a6c1ee); background-size: 400% 400%; animation: gradientMove 16s ease infinite; }
+    .bg4 { background: linear-gradient(-45deg, #11998e, #38ef7d, #56ccf2, #2f80ed); background-size: 400% 400%; animation: gradientMove 18s ease infinite; }
+    .bg5 { background: linear-gradient(-45deg, #f79d00, #64f38c, #ffb75e, #ed8f03); background-size: 400% 400%; animation: gradientMove 14s ease infinite; }
+    .bg6 { background: linear-gradient(-45deg, #667eea, #764ba2, #ff758c, #ff7eb3); background-size: 400% 400%; animation: gradientMove 17s ease infinite; }
+    .bg7 { background: linear-gradient(-45deg, #1e3c72, #2a5298, #f953c6, #b91d73); background-size: 400% 400%; animation: gradientMove 16s ease infinite; }
+    .bg8 { background: linear-gradient(-45deg, #00c6ff, #0072ff, #6a11cb, #2575fc); background-size: 400% 400%; animation: gradientMove 18s ease infinite; }
+    .bg9 { background: linear-gradient(-45deg, #ff512f, #dd2476, #da4453, #89216b); background-size: 400% 400%; animation: gradientMove 20s ease infinite; }
+    .bg10 { background: linear-gradient(-45deg, #8E2DE2, #4A00E0, #3a1c71, #d76d77); background-size: 400% 400%; animation: gradientMove 22s ease infinite; }
+
+</style>
+</head>
+
+<body class="bg1">
+
+<header>
+    AI Smart Waste Separator Bin<br>
+    <small>Project Proposal (RSBVP 2025–26)</small>
+</header>
+
+<div class="btn-container">
+    <button onclick="changeBg()">Change Background</button>
+</div>
+
+<main>
+
+<section>
+    <h2>1. Title of the Project</h2>
+    <p>AI Smart Waste Separator Bin</p>
+</section>
+
+<section>
+    <h2>2. Name of Students</h2>
+    <p>Leader: _________________________<br>
+       Members: _________________________<br>
+       Class: _________ | School: _________ | District: _________</p>
+</section>
+
+<section>
+    <h2>3. Theme / Sub-theme</h2>
+    <p><b>Theme:</b> Science and Technology for Sustainable Development<br>
+       <b>Sub-theme:</b> Waste Management and Pollution Control</p>
+</section>
+
+<section>
+    <h2>4. Introduction / Background</h2>
+    <p>People often mix all types of waste together — wet, dry, and plastic. This causes pollution and makes recycling hard. We decided to make a smart dustbin that can automatically separate waste using Artificial Intelligence (AI).</p>
+</section>
+
+<section>
+    <h2>5. Objectives of the Project</h2>
+    <ul>
+        <li>To make a dustbin that separates waste automatically.</li>
+        <li>To use AI for solving daily life problems.</li>
+        <li>To save time and reduce human effort.</li>
+        <li>To promote cleanliness and recycling.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>6. Hypothesis / Idea</h2>
+    <p>If AI can identify waste, it can separate it into wet, dry, and plastic bins automatically.</p>
+</section>
+
+<section>
+    <h2>7. Working Principle / Scientific Explanation</h2>
+    <p>The camera takes a photo of the waste. The AI model checks the image and decides the type. Arduino then opens the correct bin using motors. This way, waste goes into the right section automatically.</p>
+</section>
+
+<section>
+    <h2>8. Materials Required</h2>
+    <ul>
+        <li>Arduino board / Raspberry Pi</li>
+        <li>Camera / Webcam</li>
+        <li>Ultrasonic sensor</li>
+        <li>3 Servo motors</li>
+        <li>3 small bins or boxes</li>
+        <li>LEDs, wires, cardboard, glue</li>
+        <li>Power source (battery or power bank)</li>
+        <li>Laptop for AI training (Teachable Machine)</li>
+    </ul>
+</section>
+
+<section>
+    <h2>9. Method / Procedure</h2>
+    <ol>
+        <li>Collect photos of wet, dry, and plastic waste.</li>
+        <li>Train AI using Google Teachable Machine.</li>
+        <li>Connect Arduino with camera, motors, and sensors.</li>
+        <li>Program it to move the correct bin.</li>
+        <li>Test with different wastes.</li>
+    </ol>
+</section>
+
+<section>
+    <h2>10. Innovation / Originality</h2>
+    <p>It combines AI with automation in a simple, low-cost way. It doesn’t just open a lid — it actually separates the waste type.</p>
+</section>
+
+<section>
+    <h2>11. Practical Utility / Application</h2>
+    <p>Useful in homes, schools, and public places. Helps in recycling and keeping surroundings clean.</p>
+</section>
+
+<section>
+    <h2>12. Expected Outcome / Results</h2>
+    <p>The bin will detect the waste and drop it in the right section automatically.</p>
+</section>
+
+<section>
+    <h2>13. Conclusion</h2>
+    <p>This project helps keep our environment clean and shows how AI can solve real problems easily.</p>
+</section>
+
+<section>
+    <h2>14. Future Scope / Improvement</h2>
+    <p>Solar-powered model, IoT bin monitoring, or a bigger version for public use.</p>
+</section>
+
+<section>
+    <h2>15. References</h2>
+    <ul>
+        <li>Google Teachable Machine</li>
+        <li>Arduino.cc</li>
+        <li>Online tutorials and teacher guidance</li>
+    </ul>
+</section>
+
+</main>
+
+<footer>© 2025 AI Smart Waste Separator Project | Designed for RSBVP 2025–26</footer>
+
+<script>
+    let currentBg = 1;
+    function changeBg() {
+        currentBg++;
+        if (currentBg > 10) currentBg = 1;
+        document.body.className = "bg" + currentBg;
+    }
+</script>
+
+</body>
+</html>
